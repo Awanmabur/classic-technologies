@@ -90,24 +90,17 @@ for(const app of data.mobileApps)
 const siteScript=read('assets/site.js');
 assert.ok(siteScript.includes("if(loader) setTimeout(()=>loader.classList.add('hide'),240)"),
   'Loading overlay must not wait for full window load');
-const heroAssets=[
-  ['project-classic-trip.html','assets/portfolio/classic-trip.svg'],
-  ['project-classic-mart.html','assets/portfolio/classic-mart-dashboard.png'],
-  ['project-autobrand-ai.html','assets/portfolio/autobrand-og.png'],
-  ['project-classic-academy.html','assets/portfolio/classic-academy-hero.webp'],
-  ['project-classic-events-pro.html','assets/portfolio/classic-events-pro.svg'],
-  ['project-classic-finhub.html','assets/portfolio/classic-finhub.svg'],
-  ['project-classic-campus.html','assets/portfolio/classic-campus.svg'],
-  ['project-classic-rentals.html','assets/portfolio/classic-rentals.svg'],
-  ['project-classic-hymnal.html','assets/portfolio/classic-hymnal.svg'],
-  ['project-lek-jot-de-yecu-kritho.html','assets/portfolio/lek-jot-de-yecu-kritho.svg'],
-];
-for(const [filename,asset] of heroAssets){
+for(const project of [...data.projects,...data.mobileApps]){
+  const filename='project-'+project.id+'.html',asset=project.img;
   const page=read(filename);
-  assert.ok(fs.existsSync(path.join(root,asset)),filename+' hero asset missing');
+  assert.equal(asset,'assets/portfolio/'+project.id+'-screenshot.webp',filename+' must use its own screenshot');
   assert.ok(page.includes('rel="preload" as="image" fetchpriority="high" href="'+asset+'"'),filename+' must preload its hero asset');
-  assert.ok(page.includes('src="'+asset+'"'),filename+' must show the same hero asset');
-  const heroTag=page.match(/<div class="thumb reveal thumb-anim"[^>]*><img[^>]*>/)?.[0]||'';
+  for(const [location,markup] of [['Homepage',section],[filename,page]]){
+    const screenshot=markup.match(new RegExp('<a class="project-screenshot-link" href="'+asset+'"[^>]*><img[^>]*>'))?.[0];
+    assert.ok(screenshot?.includes('src="'+asset+'"'),location+' must show and link the full screenshot for '+project.id);
+    assert.match(screenshot,/width="[1-9]\d*" height="[1-9]\d*"/,location+' must declare screenshot dimensions');
+  }
+  const heroTag=page.match(/<div class="thumb reveal thumb-anim project-screenshot-frame"[^>]*><a[^>]*><img[^>]*>/)?.[0]||'';
   for(const attribute of ['loading="eager"','decoding="async"','fetchpriority="high"'])
     assert.ok(heroTag.includes(attribute),filename+' lost hero image attribute '+attribute);
   // Text and hero image must be paintable immediately, even while the 3D transform runs.
@@ -119,21 +112,9 @@ for(const [filename,asset] of heroAssets){
   assert.ok(page.includes("jq('#projectRoot .role-card,#projectRoot .feat-card').smoove"),
     filename+' lost approved lower-page reveal effects');
 }
-assert.ok(fs.statSync(path.join(root,'assets/portfolio/classic-mart-dashboard.png')).size>20000,
-  'Classic Mart original dashboard screenshot is missing or truncated');
-assert.ok(!read('project-classic-mart.html').includes('raw.githubusercontent.com/Awanmabur/classic-mart/master/dashboard-preview/'),
-  'Avoid third-party host for the LCP screenshot');
-for(const [file,description] of [
-  ['assets/portfolio/autobrand-og.png','AutoBrand original hero'],
-  ['assets/portfolio/classic-academy-hero.webp','Classic Academy original hero'],
-]){
-  assert.ok(fs.statSync(path.join(root,file)).size>20000,description+' image missing or truncated');
-}
-for(const [filename,upstream] of [
-  ['project-autobrand-ai.html','raw.githubusercontent.com/Awanmabur/AutoBrand-ai/master/public/assets/autobrand-og.png'],
-  ['project-classic-academy.html','raw.githubusercontent.com/Awanmabur/classic-academy/main/public/img/hero.webp'],
-]){
-  assert.ok(!read(filename).includes(upstream),filename+' still relies on remote hero image');
+for(const file of [...htmlPages, 'data/projects.json']){
+  assert.doesNotMatch(read(file), /(?:https?:\/\/(?:www\.)?github\.com\/|https?:\/\/raw\.githubusercontent\.com\/|>\s*Source repository\s*<)/i,
+    file+' exposes a repository link');
 }
 // Static local href/src and sitemap destinations must resolve to existing
 // files without needing remote checks or any site redesign.

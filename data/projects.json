@@ -84,8 +84,7 @@
         "Operations"
       ],
       "live": "https://classic-trip.com",
-      "code": "https://github.com/Awanmabur/classic-trip",
-      "img": "assets/portfolio/classic-trip.svg",
+      "img": "assets/portfolio/classic-trip-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-code",
@@ -215,8 +214,7 @@
         "Checkout"
       ],
       "live": "https://classic-mart.com",
-      "code": "https://github.com/Awanmabur/classic-mart",
-      "img": "assets/portfolio/classic-mart.svg",
+      "img": "assets/portfolio/classic-mart-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-code",
@@ -346,8 +344,7 @@
         "Content operations"
       ],
       "live": "https://autobrand.classictechgroup.com",
-      "code": "https://github.com/Awanmabur/AutoBrand-ai",
-      "img": "assets/portfolio/autobrand-ai.svg",
+      "img": "assets/portfolio/autobrand-ai-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-brain",
@@ -419,8 +416,7 @@
         "Education"
       ],
       "live": "https://www.classicacademy.app",
-      "code": "https://github.com/Awanmabur/classic-academy",
-      "img": "assets/portfolio/classic-academy.svg",
+      "img": "assets/portfolio/classic-academy-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-school",
@@ -492,8 +488,7 @@
         "Promoters"
       ],
       "live": "https://events.classictechgroup.com",
-      "code": "https://github.com/Awanmabur/classic-events",
-      "img": "assets/portfolio/classic-events-pro.svg",
+      "img": "assets/portfolio/classic-events-pro-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-code",
@@ -615,7 +610,7 @@
       "id": "classic-finhub",
       "title": "Classic FinHub",
       "subtitle": "Financial operations and multi-tenant dashboard prototype",
-      "desc": "A finance operations interface exploring organization workspaces, role-controlled dashboards, transactions, reporting and operational visibility. The available repository demonstrates application structure; regulated money movement and live production availability are not claimed. The available repository represents an interface prototype; live regulated money movement and production readiness are not claimed.",
+      "desc": "A finance operations interface exploring organization workspaces, role-controlled dashboards, transactions, reporting and operational visibility. The prototype illustrates finance operations workflows.",
       "tags": [
         "Fintech UX",
         "Operations",
@@ -623,8 +618,7 @@
         "Prototype"
       ],
       "live": "",
-      "code": "https://github.com/Awanmabur/finhub",
-      "img": "assets/portfolio/classic-finhub.svg",
+      "img": "assets/portfolio/classic-finhub-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-building-columns",
@@ -684,8 +678,7 @@
       ],
       "live": "",
       "officialDomain": "https://www.classicampus.com",
-      "code": "https://github.com/Awanmabur/classicampus",
-      "img": "assets/portfolio/classic-campus.svg",
+      "img": "assets/portfolio/classic-campus-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-building-columns",
@@ -741,7 +734,7 @@
       "id": "classic-rentals",
       "title": "Classic Rentals",
       "subtitle": "Property and vehicle rental marketplace project",
-      "desc": "A rentals marketplace project for discovering property, accommodation and vehicle listings, comparing relevant details and contacting owners or agents. The current repository documents the application; a verified public production domain has not been established. The case study addresses owner permissions, listing accuracy, moderation, verification and customer trust.",
+      "desc": "A rentals marketplace project for discovering property, accommodation and vehicle listings, comparing relevant details and contacting owners or agents. The case study addresses owner permissions, listing accuracy, moderation, verification and customer trust.",
       "tags": [
         "Rentals",
         "Property",
@@ -749,8 +742,7 @@
         "Marketplace"
       ],
       "live": "",
-      "code": "https://github.com/Awanmabur/classic-rentals",
-      "img": "assets/portfolio/classic-rentals.svg",
+      "img": "assets/portfolio/classic-rentals-screenshot.webp",
       "roles": [
         {
           "icon": "fa-solid fa-house",
@@ -812,7 +804,7 @@
       ],
       "live": "https://play.google.com/store/apps/details?id=com.classictechnologies.dinkahymnal",
       "code": "",
-      "img": "assets/portfolio/classic-hymnal.svg",
+      "img": "assets/portfolio/classic-hymnal-screenshot.webp",
       "platforms": [
         "android"
       ],
@@ -834,7 +826,7 @@
       ],
       "live": "https://play.google.com/store/apps/details?id=com.classictechnologies.lekjotdinkabible",
       "code": "",
-      "img": "assets/portfolio/lek-jot-de-yecu-kritho.svg",
+      "img": "assets/portfolio/lek-jot-de-yecu-kritho-screenshot.webp",
       "platforms": [
         "android"
       ],

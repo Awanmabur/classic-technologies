@@ -1,0 +1,24 @@
+.project-screenshot-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: zoom-in;
+}
+
+.project-screenshot-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  filter: none;
+}
+
+.project-screenshot-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -4px;
+  z-index: 1;
+}
+
+.project-screenshot-frame::after,
+.project-screenshot-frame .project-number {
+  display: none;
+}
