@@ -95,7 +95,7 @@ for(const project of [...data.projects,...data.mobileApps]){
   const page=read(filename);
   assert.equal(asset,'assets/portfolio/'+project.id+'-screenshot.webp',filename+' must use its own screenshot');
   assert.ok(page.includes('rel="preload" as="image" fetchpriority="high" href="'+asset+'"'),filename+' must preload its hero asset');
-  for(const [location,markup] of [['Homepage',section],[filename,page]]){
+  for(const [location,markup] of [['Homepage',section],['Portfolio',portfolio],[filename,page]]){
     const screenshot=markup.match(new RegExp('<a class="project-screenshot-link" href="'+asset+'"[^>]*><img[^>]*>'))?.[0];
     assert.ok(screenshot?.includes('src="'+asset+'"'),location+' must show and link the full screenshot for '+project.id);
     assert.match(screenshot,/width="[1-9]\d*" height="[1-9]\d*"/,location+' must declare screenshot dimensions');
