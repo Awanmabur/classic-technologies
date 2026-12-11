@@ -12,6 +12,11 @@
   filter: none;
 }
 
+.project-screenshot-frame .project-screenshot-link img {
+  object-fit: cover !important;
+  object-position: center top;
+}
+
 .project-screenshot-link:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: -4px;

@@ -36,6 +36,10 @@ for(const app of data.mobileApps){
   assert.ok(schema['@graph'].some(x=>x['@type']==='SoftwareApplication'&&x.operatingSystem==='Android'));
 }
 assert.ok(section.includes('Classic Campus')&&section.includes('Classic Rentals'),'Active platforms lost');
+const finHubWebsite='href="https://classicfinhub.com/"';
+assert.ok(section.includes(finHubWebsite),'Homepage project card must link to the official Classic FinHub website');
+assert.ok(portfolio.includes(finHubWebsite),'Portfolio project card must link to the official Classic FinHub website');
+assert.ok(read('project-classic-finhub.html').includes(finHubWebsite),'Classic FinHub case study must link to its official website');
 for(const filename of ['project-classic-events-android.html','project-chariot-mobile.html'])
   assert.ok(fs.existsSync(path.join(root,filename)),'Legacy case study removed: '+filename);
 // Legacy indexed query URLs must lead to existing case-study files rather than
