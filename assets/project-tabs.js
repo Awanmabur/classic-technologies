@@ -71,4 +71,23 @@
   }));
   selectPlatform('android');
   activate('active');
+
+  const portfolioPlatforms = document.querySelector('#portfolio-links #portfolio-active-panel');
+  if (portfolioPlatforms && typeof ResizeObserver === 'function') {
+    const styles = getComputedStyle(portfolioPlatforms);
+    const rowHeight = parseFloat(styles.getPropertyValue('--portfolio-row-height'));
+    const cardGap = parseFloat(styles.rowGap);
+    const observer = new ResizeObserver(entries => {
+      for (const {target, borderBoxSize} of entries) {
+        const height = borderBoxSize?.[0]?.blockSize ?? target.offsetHeight;
+        if (height === 0) continue;
+        const rows = Math.ceil((height + cardGap) / rowHeight);
+        target.style.setProperty('--portfolio-card-rows', rows);
+      }
+      portfolioPlatforms.classList.add('is-packed');
+    });
+    portfolioPlatforms.querySelectorAll('.portfolio-project-item').forEach(card => {
+      observer.observe(card, {box: 'border-box'});
+    });
+  }
 })();

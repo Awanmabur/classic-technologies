@@ -652,10 +652,11 @@ html{scroll-padding-top:calc(var(--nav-offset, 86px) + 5px)!important;}
 .proof-band strong{display:block;font-size:30px;line-height:1;margin-bottom:8px;}
 .proof-band span{color:rgba(246,245,242,.78);font-weight:750;font-size:13px;}
 .page-list {
+  --portfolio-row-height: 4px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 12px;
+  gap: 10px;
 }
 .portfolio-project-item {
   overflow: hidden;
@@ -685,6 +686,16 @@ html{scroll-padding-top:calc(var(--nav-offset, 86px) + 5px)!important;}
 .portfolio-case-link:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 .portfolio-live-link { margin: 0 18px 15px; }
 .page-list .app-platform-empty { grid-column: 1 / -1; }
+@media (min-width: 761px) {
+  #portfolio-active-panel.is-packed {
+    grid-auto-rows: var(--portfolio-row-height);
+    row-gap: 0;
+  }
+  #portfolio-active-panel.is-packed .portfolio-project-item {
+    grid-row-end: span var(--portfolio-card-rows);
+  }
+  #portfolio-mobile-panel { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
   .page-list { grid-template-columns: minmax(0, 1fr); }
 }
@@ -827,7 +838,6 @@ html{scroll-padding-top:calc(var(--nav-offset, 86px) + 5px)!important;}
 .proof-band div{border-color:rgba(246,245,242,.15)!important;background:rgba(255,255,255,.045)!important;}
 .proof-band strong,.proof-band h2,.proof-band h3{color:var(--paper)!important;}
 .proof-band span,.proof-band p{color:rgba(246,245,242,.82)!important;}
-.page-list{gap:10px!important;}
 .page-list small{color:var(--muted)!important;}
 .final-cta{margin:22px 0 34px!important;padding:24px!important;border-radius:28px!important;background:var(--ink)!important;color:var(--paper)!important;}
 .final-cta h2{color:var(--paper)!important;}
@@ -1423,6 +1433,7 @@ body{
 <article class="portfolio-project-item">
   <a class="project-screenshot-link" href="assets/portfolio/classic-finhub-screenshot.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot of Classic FinHub finance dashboard with sample records in a new tab"><img src="assets/portfolio/classic-finhub-screenshot.webp" alt="Classic FinHub finance dashboard with sample records" width="1440" height="1000" decoding="async" loading="lazy"/></a>
   <a class="portfolio-case-link" href="/project-classic-finhub"><div>Classic FinHub<small>A finance operations interface exploring organization workspaces, role-controlled dashboards, transactions, reporting and operational visibility. The prototype illustrates finance operations workflows.</small></div><strong aria-hidden="true">→</strong></a>
+  <a class="btn btn-light portfolio-live-link" href="https://classicfinhub.com/" target="_blank" rel="noopener noreferrer">Visit Classic FinHub</a>
 </article>
 
 <article class="portfolio-project-item">
